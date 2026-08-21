@@ -1,0 +1,23 @@
+name: flutter_activity_4
+description: Aplicación Flutter con API REST (CRUD de Personas) - Actividad No. 4
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.7.3
+  http: ^1.6.0
+  cupertino_icons: ^1.0.9
+  google_fonts: ^8.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
