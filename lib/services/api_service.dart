@@ -10,15 +10,18 @@ import 'package:http/http.dart' as http;
 import '../models/persona_model.dart';
 
 class ApiService {
-  // Soporte para --dart-define=API_BASE_URL o selección dinámica según plataforma (Android 10.0.2.2 vs Web/Desktop/iOS 127.0.0.1)
+  // Soporte para --dart-define=API_BASE_URL o selección dinámica según plataforma
   static String get defaultBaseUrl {
     const definedUrl = String.fromEnvironment('API_BASE_URL');
     if (definedUrl.isNotEmpty) return definedUrl;
     
-    if (!kIsWeb && Platform.isAndroid) {
+    if (kIsWeb) {
+      return 'https://apiactividad4.onrender.com';
+    }
+    if (Platform.isAndroid) {
       return 'http://10.0.2.2:3000';
     }
-    return 'http://127.0.0.1:3000';
+    return 'https://apiactividad4.onrender.com';
   }
 
   final String baseUrl;
